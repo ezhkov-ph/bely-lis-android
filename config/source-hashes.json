@@ -1,5 +1,5 @@
 {
-  "revision": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
+  "revision": "33d569888c777e03a147c8318550602589eca55d",
   "files": {
     "mobile/shared/components/geckoview/GeckoViewStartup.sys.mjs": "9b257330903c5196208304618f6a84d8f1543e79cb9cdb8e6ddd7bad4f4bb6e7",
     "security/nss/lib/ckfw/builtins/certdata.txt": "3ec2b4d240dc12c747eaf450061db84af757c483bbda302f9e29ceb5d70be510",
@@ -10,6 +10,6 @@
     "mobile/android/fenix/app/src/main/res/values/static_strings.xml": "7744732db799690b5dcfe638f802f6b19f423c0e7b619fa0bc4a18496b9ff2bc",
     "mobile/android/config/mozconfigs/common": "38ce27623e584b849af6ac583934b434e109e70e4b2d26c2d92188f776e45ab5",
     "mobile/android/config/mozconfigs/android-aarch64/nightly": "c8879e18cb86716e0e8939d91c065fb1b324c5f04ce609ee4b0311bf35b3cf46",
-    "browser/config/version.txt": "85999a9735a1e12328ff6629a332d38a0b609f7d9e2632ce1c2d36f87e607c5a"
+    "browser/config/version.txt": "9978d22de592e1a43cceef1e1c8157818eacabd6a6f9b676c255f5f663b18e50"
   }
 }

@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/mozilla-firefox/firefox.git",
-  "revision": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
-  "tag": "FIREFOX-ANDROID_161_0_RELEASE",
-  "version": "161.0",
-  "verifiedOn": "2026-11-25",
+  "revision": "33d569888c777e03a147c8318550602589eca55d",
+  "tag": "FIREFOX-ANDROID_161_0_1_RELEASE",
+  "version": "161.0.1",
+  "verifiedOn": "2026-12-04",
   "channel": "release",
   "sourceFiles": [
     "mobile/shared/components/geckoview/GeckoViewStartup.sys.mjs",
