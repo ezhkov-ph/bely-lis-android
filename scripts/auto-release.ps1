@@ -76,7 +76,55 @@ function Invoke-Checked {
     }
 }
 
+function Test-LoopbackProxy {
+    param([Uri]$Proxy)
+    $port = if ($Proxy.IsDefaultPort) {
+        if ($Proxy.Scheme -eq 'https') { 443 } else { 80 }
+    } else {
+        $Proxy.Port
+    }
+    $client = [System.Net.Sockets.TcpClient]::new()
+    try {
+        $connection = $client.BeginConnect($Proxy.Host, $port, $null, $null)
+        if (-not $connection.AsyncWaitHandle.WaitOne(1000)) {
+            return $false
+        }
+        $client.EndConnect($connection)
+        return $true
+    } catch {
+        return $false
+    } finally {
+        $client.Dispose()
+    }
+}
+
+function Disable-UnavailableLoopbackProxies {
+    # Scheduled tasks inherit the user's proxy variables, while a local proxy
+    # application may not be running after sign-in.  Do not alter persistent
+    # user settings: clear only an unreachable localhost proxy in this process
+    # so node, git and gh can use their direct GitHub connection.
+    foreach ($name in @('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy')) {
+        $value = [Environment]::GetEnvironmentVariable($name, 'Process')
+        if ([string]::IsNullOrWhiteSpace($value)) {
+            continue
+        }
+        try {
+            $proxy = [Uri]$value
+        } catch {
+            continue
+        }
+        if ($proxy.Host -notin @('localhost', '127.0.0.1', '::1')) {
+            continue
+        }
+        if (-not (Test-LoopbackProxy $proxy)) {
+            [Environment]::SetEnvironmentVariable($name, $null, 'Process')
+            Write-Host "Ignoring unavailable local proxy for this release run: $value"
+        }
+    }
+}
+
 try {
+    Disable-UnavailableLoopbackProxies
     Remove-Item -LiteralPath $runLog -Force -ErrorAction SilentlyContinue
     Start-Transcript -LiteralPath $runLog -Force | Out-Null
     $transcriptStarted = $true
