@@ -140,6 +140,28 @@ def ensure_release_android(env):
     return ensure_release_ndk(env)
 
 
+def ensure_release_bootstrap(env):
+    """Refresh Mozilla's complete host toolchain for a new source revision.
+
+    Android's setup script does not install every host dependency.  In
+    particular, Firefox can raise its required JDK between releases, so a
+    persistent build disk needs the official bootstrap before configuration.
+    """
+    marker = DISK / 'mozbuild' / 'white-fox-bootstrap.json'
+    try:
+        prepared = json.loads(marker.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        prepared = {}
+    if prepared.get('revision') != UPSTREAM['revision']:
+        print('Refreshing Firefox host build toolchain', flush=True)
+        logged(
+            ['./mach', '--no-interactive', 'bootstrap',
+             '--application-choice=GeckoView/Firefox for Android', '--no-system-changes'],
+            'release-bootstrap', env,
+        )
+        marker.write_text(json.dumps({'revision': UPSTREAM['revision']}))
+
+
 def ensure_release_rust(env):
     """Install the Rust artifact pinned by the Firefox source revision.
 
@@ -274,6 +296,7 @@ def main():
                 subprocess.run([sys.executable, str(PROJECT / 'scripts/apply-overlay.py'), str(PROJECT), str(SOURCE)], check=True)
             config = PROJECT / 'config/mozconfig.arm64'
             status.write_text(json.dumps({'status': 'running', 'stage': 'Android SDK/NDK'}), encoding='utf-8')
+            ensure_release_bootstrap(env)
             ndk = ensure_release_android(env)
             ensure_release_rust(env)
             sdk = DISK / 'mozbuild/android-sdk-linux'
