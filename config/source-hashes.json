@@ -1,15 +1,15 @@
 {
-  "revision": "33d569888c777e03a147c8318550602589eca55d",
+  "revision": "28eab01ab96ba4885f9f693a946bf027b7d15658",
   "files": {
-    "mobile/shared/components/geckoview/GeckoViewStartup.sys.mjs": "9b257330903c5196208304618f6a84d8f1543e79cb9cdb8e6ddd7bad4f4bb6e7",
-    "security/nss/lib/ckfw/builtins/certdata.txt": "3ec2b4d240dc12c747eaf450061db84af757c483bbda302f9e29ceb5d70be510",
+    "mobile/shared/components/geckoview/GeckoViewStartup.sys.mjs": "30e6d7bc7262c3fc2f0782ec3b205993397bc6f7154bd53d1c9a68353fee8a87",
+    "security/nss/lib/ckfw/builtins/certdata.txt": "6d177e33ab54b338edfee24dc3868585833636716a320a725137ab4a15927292",
     "security/nss/lib/ckfw/builtins/certdata.perl": "cc964e693755833ba7e25554afb17d455774175042f68b7b15e2afb16d2d842a",
-    "mobile/android/fenix/app/build.gradle": "ef06943cd00f7a362c413a60b5cc2e0dcdb8fc6ca44cbd52618f2fcea20d80cd",
-    "mobile/android/fenix/app/src/main/AndroidManifest.xml": "c27f2d97795413981f70fc872ca5f21df71d834afcb9ec46eb3a31382d3d8b75",
-    "mobile/android/fenix/app/src/main/res/values/strings.xml": "9249706fa01f9f428b5a786a0d1589f3379952102a60fe97b44e40c6a34a5387",
-    "mobile/android/fenix/app/src/main/res/values/static_strings.xml": "7744732db799690b5dcfe638f802f6b19f423c0e7b619fa0bc4a18496b9ff2bc",
-    "mobile/android/config/mozconfigs/common": "38ce27623e584b849af6ac583934b434e109e70e4b2d26c2d92188f776e45ab5",
+    "mobile/android/fenix/app/build.gradle": "91b6d31532447cfe4e4be32c14b3f7d5a300e6b7ead59d7c8b33bbd6e6369e88",
+    "mobile/android/fenix/app/src/main/AndroidManifest.xml": "8abf39e5aaffa7f74886103c5f170a05bef97b4b442e18f2f6295e177c013bde",
+    "mobile/android/fenix/app/src/main/res/values/strings.xml": "63d74cf7e39ed3cfcc4a194979581739ac3a0e2f047c1f2b2a8655a52f1fc042",
+    "mobile/android/fenix/app/src/main/res/values/static_strings.xml": "708803204bef81ad4d3d0b2d9a7e548828842050379c313262653b5f0914a000",
+    "mobile/android/config/mozconfigs/common": "620f86cbba6ff2c094778f85fa06fc5d33dc4cfa3c745edd5b0e9feb224fe74b",
     "mobile/android/config/mozconfigs/android-aarch64/nightly": "c8879e18cb86716e0e8939d91c065fb1b324c5f04ce609ee4b0311bf35b3cf46",
-    "browser/config/version.txt": "9978d22de592e1a43cceef1e1c8157818eacabd6a6f9b676c255f5f663b18e50"
+    "browser/config/version.txt": "51675b56a9646d2f26a9d71efb92705593f08187c0e3391c6aa1c9f151826372"
   }
 }
