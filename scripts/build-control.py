@@ -74,6 +74,16 @@ def repair_incomplete_ipdl():
         print('Empty IPCMessageStart.h: invalidated IPC generation stamp', flush=True)
 
 
+def repair_incomplete_xptinfo():
+    """Drop stale xptinfo generated metadata when its source is missing."""
+    xptinfo = SOURCE / 'obj-ru-arm64/xpcom/reflect/xptinfo'
+    backend = xptinfo / 'backend.mk'
+    generated = xptinfo / 'xptdata.cpp'
+    if backend.exists() and not generated.exists():
+        print('Missing xptdata.cpp: invalidated xptinfo generation directory', flush=True)
+        shutil.rmtree(xptinfo)
+
+
 def logged(command, name, env, cwd=SOURCE):
     LOGS.mkdir(parents=True, exist_ok=True)
     if (LOGS / (name + '.log')).exists():
@@ -316,6 +326,7 @@ def main():
             if args.stage in ('release', 'release-applied'):
                 status.write_text(json.dumps({'status': 'running', 'stage': 'GeckoView'}), encoding='utf-8')
                 repair_incomplete_ipdl()
+                repair_incomplete_xptinfo()
                 logged_with_gradle_retry(['./mach', 'build'], 'release-geckoview', env)
             # GeckoView and Fenix can select different daemon JVMs. Release
             # the completed GeckoView daemon before starting R8 in Fenix.
