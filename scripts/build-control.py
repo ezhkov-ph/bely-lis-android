@@ -75,13 +75,14 @@ def repair_incomplete_ipdl():
 
 
 def repair_incomplete_xptinfo():
-    """Drop stale xptinfo generated metadata when its source is missing."""
+    """Drop a stale object directory when generated xptinfo is missing."""
     xptinfo = SOURCE / 'obj-ru-arm64/xpcom/reflect/xptinfo'
     backend = xptinfo / 'backend.mk'
     generated = xptinfo / 'xptdata.cpp'
     if backend.exists() and not generated.exists():
-        print('Missing xptdata.cpp: invalidated xptinfo generation directory', flush=True)
-        shutil.rmtree(xptinfo)
+        objdir = SOURCE / 'obj-ru-arm64'
+        print('Missing xptdata.cpp: clobbering stale object directory', flush=True)
+        shutil.rmtree(objdir)
 
 
 def logged(command, name, env, cwd=SOURCE):
